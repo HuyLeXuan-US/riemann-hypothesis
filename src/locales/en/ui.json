@@ -1,0 +1,59 @@
+{
+  "common.play": "Play",
+  "common.pause": "Pause",
+  "common.resume": "Resume",
+  "common.playAgain": "Play again",
+
+  "nav.chapter": "Chapter {n}: {title}",
+  "steps.counter": "Step {n} / {total}",
+  "steps.next": "Next step",
+  "steps.done": "Done",
+  "tag.copyTitle": "Click to copy the section code",
+  "tag.copyText": "Section {code}",
+  "tag.copied": "copied ✓",
+  "footerZeros.hint": "Hover over or tap the band to inspect each zero.",
+  "footerZeros.zero": "Zero #{n}: <b>½ + {t}i</b>",
+
+  "factor.enter": "Enter a whole number ≥ 2",
+  "factor.tooBig": "Too large: at most 15 digits",
+  "factor.isPrime": "{n} is prime",
+
+  "sieve.start": "Start with 2, the first prime.",
+  "sieve.current": "{p} has not been crossed out, so {p} is prime. Cross out the multiples of {p}: {m2}, {m3}, {m4}, …",
+  "sieve.stop": "We have gone up to 13. Since 17<sup>2</sup> = 289 > 200, every composite number ≤ 200 has a prime factor smaller than 15 and has already been crossed out. All the numbers left are prime.",
+  "sieve.done": "Done. There are <b>{n}</b> primes from 1 to 200. Click any cell to see its factorization.",
+  "sieve.one": "1 is neither prime nor composite.",
+  "sieve.prime": "<b>{n}</b> is prime: it is divisible only by 1 and {n}.",
+  "sieve.composite": "<b>{n}</b> = <span class=\"c\">{factors}</span>, a composite number (crossed out with the multiples of {p}).",
+
+  "primeCount.readout": "<b>π({x}) = {p}</b> primes<br><span class=\"c\">Li(x) ≈ {li}</span> (off by {liErr}, i.e. {liPct}%)<br><span class=\"p\">x/ln x ≈ {g}</span> (off by {gErr}, i.e. {gPct}%)",
+
+  "basel.check": "Check (2): sum of cot<sup>2</sup> = <b>{cot}</b>, and m(2m − 1)/3 = <b>{rhs}</b> ✓",
+  "basel.gap": "The two bounds are {gap} apart. As m → ∞ this gap → 0, so S<sub>m</sub> → <span class=\"g\">π<sup>2</sup>/6</span>.",
+
+  "clocks.speed": "speed {v}",
+  "arrows.count": "arrows: {k}",
+  "arrows.endpoint": "Endpoint of {k} arrows: {z}",
+  "arrows.converges": "<span class=\"g\">Converges</span> to ζ(s) = <span class=\"g\">{z}</span>",
+  "arrows.diverges": "<span class=\"p\">Diverges</span>: since σ ≤ 1, the arrows never settle on a single point.",
+
+  "map.ready": "The map is ready. Hover over or tap it to read the value of ζ(s).",
+  "map.nearZero": "Very close to a zero.",
+  "map.large": "Very large value (the bright white area).",
+  "map.strip": "critical strip",
+
+  "spiral.plane": "value plane of ζ({s} + it)",
+  "spiral.found": "Zeros passed so far: <span class=\"p\">{n}</span>",
+  "spiral.miss": "σ ≠ ½: the curve <b>misses</b> the origin. Closest approach to 0: |ζ| = <span class=\"p\">{v}</span> at t ≈ {t} (not 0).",
+
+  "mirror.realAxis": "real axis",
+  "mirror.on": "The zero ρ = <b>½ + {t}i</b> lies <span class=\"g\">exactly on the critical line</span>. Its mirror image across σ = ½ is itself, so only the pair ρ and ρ̄ remains (mirrored across the real axis). This case agrees with the Riemann Hypothesis.",
+  "mirror.off": "The hypothetical zero ρ = <b>{s} + {t}i</b> lies <span class=\"p\">off the critical line</span>. It brings 3 mirror-image zeros with it: {s1} + {t}i; &nbsp;{s} − {t}i; &nbsp;{s1} − {t}i.<br>If this happened, <b>the Riemann Hypothesis would be false</b>, and its wave in the prime-counting formula would grow like x<sup>{big}</sup> instead of √<span class=\"radicand\">x</span> (see 10.2).",
+
+  "music.noZeros": "No zeros used yet: only the straight line <span class=\"c\">ψ(x) ≈ x</span> (the main melody) remains, with no staircase at all.",
+  "music.zeros": "Using <span class=\"c\">{n}</span> pairs of zeros (frequencies γ from {from} to {to}).",
+  "music.compare": "At x = {x}: true ψ = <b>{psi}</b>, the formula gives <span class=\"c\">{approx}</span> (off by {err})",
+  "music.legend": "<span class=\"tone-green\">Green ticks</span>: primes · <span class=\"tone-violet\">violet ticks</span>: prime powers (4, 8, 9, 16, 25, …)",
+  "music.playing": "Playing the first 12 notes: each has a frequency proportional to γ and a volume proportional to 1/γ; at the end they all sound together as one chord.",
+  "music.noAudio": "This browser cannot play sound."
+}

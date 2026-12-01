@@ -1,0 +1,80 @@
+<!-- Shared page shell. plugins/locale-pages.js fills the {{…}} fields from src/locales/<lang>/meta.json
+     and inserts src/locales/<lang>/page.html as the body, once per language. -->
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+{{alternates}}  <meta name="description" content="{{description}}">
+  <!-- Link-sharing previews. Build with SITE_URL=https://… to make these URLs absolute (plugins/locale-pages.js) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{ogLocale}}">
+  <meta property="og:site_name" content="Ikigai">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image" content="{{ogImage}}">{{ogUrl}}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ogImageAlt}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    /* Pick the theme before first paint to avoid a color flash: the saved choice, otherwise the OS preference */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('ikigai-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      /* Until page.js has put the top bar and progress bar in their real state, no transitions (see main.css) */
+      document.documentElement.classList.add('booting');
+    })();
+  </script>
+  <!-- Start the text font's upright files for this language's scripts ("fontSubsets" in languages.json) right
+       away instead of after the CSS is parsed, so the swap from the fallback font (which reflows the text)
+       happens as early as possible. Vite fingerprints them the same way as the CSS references them. -->
+{{fontPreload}}  <link rel="stylesheet" href="/src/styles/index.css">
+  <script>
+    /* The hero text waits for the text font (at most 1.5s): with the fallback font it would take a different
+       number of lines, then reflow and re-center when STIX arrives, on the very first screen.
+       .fonts-wait hides only .hero-content (main.css). It is set now, before the first paint; the wait starts at
+       DOMContentLoaded, when the stylesheet (which Vite places at the end of <head>) has declared the font. */
+    (function () {
+      var d = document.documentElement;
+      if (!document.fonts || !document.fonts.load) return;
+      d.classList.add('fonts-wait');
+      var done = function () { d.classList.remove('fonts-wait'); };
+      setTimeout(done, 1500);
+      document.addEventListener('DOMContentLoaded', function () {
+        // The hero's own text, so only the subsets this language needs are waited for
+        var f = '"STIX Two Text Variable"', text = function (q) { var e = document.querySelector(q); return e ? e.textContent : 'a'; };
+        Promise.all([document.fonts.load('600 48px ' + f, text('.hero h1')), document.fonts.load('400 24px ' + f, text('.hero .statement')),
+          document.fonts.load('24px MJX-STX-N', '=')]).then(done, done);  // and the math font of the statement's formula
+      });
+    })();
+  </script>
+  <noscript>
+    <style>
+      /* No JS: restore the native scrollbar, hide what needs JS, lay proof dialogs out inline on the page */
+      html { scrollbar-width: auto; }
+      html::-webkit-scrollbar { display: initial; }
+      #scrollbar, #theme-toggle, .action-row, .viz, .dialog-close, .steps-nav, .steps-foot, .footer-zeros { display: none; }
+      dialog.dialog-read, dialog.dialog-steps { display: block; position: static; width: auto; height: auto; max-height: none; margin: 24px 0; overflow: visible; box-shadow: none; }
+      .dialog-steps .steps { display: block; }
+      .dialog-steps .steps-panels { overflow: visible; }
+      .steps-panel[hidden] { display: block; margin-top: 32px; }
+    </style>
+  </noscript>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1221" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+{{content}}
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

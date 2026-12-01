@@ -1,0 +1,7 @@
+{
+  "default": "vi",
+  "languages": [
+    { "code": "vi", "path": "", "locale": "vi-VN", "ogLocale": "vi_VN", "decimal": ",", "label": "VI", "fontSubsets": ["latin", "vietnamese"] },
+    { "code": "en", "path": "en/", "locale": "en-US", "ogLocale": "en_US", "decimal": ".", "label": "EN", "fontSubsets": ["latin"] }
+  ]
+}

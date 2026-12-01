@@ -1,0 +1,8 @@
+/* CSS entry point, loaded via <link> in src/template.html (not imported from JS) so the
+   browser has every style before the first paint, including under `npm run dev`. */
+/* Self-hosted font (no Google Fonts requests): STIX Two Text, variable weight 400–700, upright and
+   italic, including the Vietnamese subset. Browsers fetch only the subsets they need.
+   The math font (STIX Two Math) comes with the prerendered formulas: see plugins/math-prerender.js. */
+@import '@fontsource-variable/stix-two-text/wght.css';
+@import '@fontsource-variable/stix-two-text/wght-italic.css';
+@import './main.css';

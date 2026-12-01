@@ -1,0 +1,59 @@
+{
+  "common.play": "Chạy",
+  "common.pause": "Dừng",
+  "common.resume": "Tiếp tục",
+  "common.playAgain": "Chạy lại",
+
+  "nav.chapter": "Chặng {n}: {title}",
+  "steps.counter": "Bước {n} / {total}",
+  "steps.next": "Bước sau",
+  "steps.done": "Xong",
+  "tag.copyTitle": "Bấm để sao chép mã mục",
+  "tag.copyText": "Mục {code}",
+  "tag.copied": "đã chép ✓",
+  "footerZeros.hint": "Rê chuột hoặc chạm vào dải để xem từng không điểm.",
+  "footerZeros.zero": "Không điểm thứ {n}: <b>½ + {t}i</b>",
+
+  "factor.enter": "Hãy nhập số tự nhiên ≥ 2",
+  "factor.tooBig": "Số quá lớn, tối đa 15 chữ số",
+  "factor.isPrime": "{n} là số nguyên tố",
+
+  "sieve.start": "Bắt đầu với số 2, số nguyên tố đầu tiên.",
+  "sieve.current": "{p} chưa bị gạch, nên {p} là số nguyên tố. Gạch bỏ các bội của {p}: {m2}, {m3}, {m4}, …",
+  "sieve.stop": "Đã xét đến 13. Vì 17<sup>2</sup> = 289 > 200, mọi hợp số ≤ 200 đều đã có một ước nguyên tố nhỏ hơn 15 và đã bị gạch. Những số còn lại đều là số nguyên tố.",
+  "sieve.done": "Xong. Từ 1 đến 200 có <b>{n}</b> số nguyên tố. Bấm vào một ô bất kỳ để xem phân tích của nó.",
+  "sieve.one": "1 không phải số nguyên tố, cũng không phải hợp số.",
+  "sieve.prime": "<b>{n}</b> là số nguyên tố: chỉ chia hết cho 1 và {n}.",
+  "sieve.composite": "<b>{n}</b> = <span class=\"c\">{factors}</span>, là hợp số (bị gạch khi xét bội của {p}).",
+
+  "primeCount.readout": "<b>π({x}) = {p}</b> số nguyên tố<br><span class=\"c\">Li(x) ≈ {li}</span> (lệch {liErr}, tức {liPct}%)<br><span class=\"p\">x/ln x ≈ {g}</span> (lệch {gErr}, tức {gPct}%)",
+
+  "basel.check": "Kiểm tra (2): tổng cot<sup>2</sup> = <b>{cot}</b>, còn m(2m − 1)/3 = <b>{rhs}</b> ✓",
+  "basel.gap": "Hai cận cách nhau {gap}. Khi m → ∞ khoảng cách này → 0, nên S<sub>m</sub> → <span class=\"g\">π<sup>2</sup>/6</span>.",
+
+  "clocks.speed": "tốc độ {v}",
+  "arrows.count": "số mũi tên: {k}",
+  "arrows.endpoint": "Điểm cuối của {k} mũi tên: {z}",
+  "arrows.converges": "<span class=\"g\">Hội tụ</span> về ζ(s) = <span class=\"g\">{z}</span>",
+  "arrows.diverges": "<span class=\"p\">Phân kỳ</span>: vì σ ≤ 1, các mũi tên không dồn về một điểm nào.",
+
+  "map.ready": "Bản đồ đã vẽ xong. Di chuột hoặc chạm lên bản đồ để đọc giá trị ζ(s).",
+  "map.nearZero": "Rất gần một không điểm.",
+  "map.large": "Giá trị rất lớn (vùng sáng trắng).",
+  "map.strip": "dải tới hạn",
+
+  "spiral.plane": "mặt phẳng giá trị ζ({s} + it)",
+  "spiral.found": "Số không điểm đã gặp: <span class=\"p\">{n}</span>",
+  "spiral.miss": "σ ≠ ½: đường cong <b>né</b> gốc tọa độ. Lần đến gần 0 nhất: |ζ| = <span class=\"p\">{v}</span> tại t ≈ {t} (khác 0).",
+
+  "mirror.realAxis": "trục thực",
+  "mirror.on": "Không điểm ρ = <b>½ + {t}i</b> nằm <span class=\"g\">đúng trên đường tới hạn</span>. Điểm đối xứng của nó qua đường σ = ½ là chính nó, chỉ còn cặp ρ và ρ̄ (đối xứng qua trục thực). Trường hợp này phù hợp với giả thuyết Riemann.",
+  "mirror.off": "Không điểm giả định ρ = <b>{s} + {t}i</b> <span class=\"p\">lệch khỏi đường tới hạn</span>. Kéo theo 3 không điểm đối xứng: {s1} + {t}i; &nbsp;{s} − {t}i; &nbsp;{s1} − {t}i.<br>Nếu điều này xảy ra, <b>giả thuyết Riemann sai</b>, và sóng của nó trong công thức đếm số nguyên tố sẽ lớn cỡ x<sup>{big}</sup> thay vì √<span class=\"radicand\">x</span> (xem 10.2).",
+
+  "music.noZeros": "Chưa dùng không điểm nào: chỉ còn đường thẳng <span class=\"c\">ψ(x) ≈ x</span> (giai điệu chính), không thấy bậc thang nào.",
+  "music.zeros": "Dùng <span class=\"c\">{n}</span> cặp không điểm (tần số γ từ {from} đến {to}).",
+  "music.compare": "Tại x = {x}: ψ thật = <b>{psi}</b>, công thức cho <span class=\"c\">{approx}</span> (lệch {err})",
+  "music.legend": "<span class=\"tone-green\">Vạch xanh lá</span>: số nguyên tố · <span class=\"tone-violet\">vạch tím</span>: lũy thừa của số nguyên tố (4, 8, 9, 16, 25, …)",
+  "music.playing": "Đang phát 12 nốt đầu tiên: mỗi nốt có tần số tỉ lệ với γ, âm lượng tỉ lệ với 1/γ, cuối cùng vang lên cùng lúc thành một hợp âm.",
+  "music.noAudio": "Trình duyệt không hỗ trợ phát âm thanh."
+}
