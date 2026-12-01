@@ -22,13 +22,19 @@ npm run lint:ui    # check the UI standard and the language files (the build run
 
 ### What goes into git
 
-Commit the sources only: `src/`, `public/`, `plugins/`, `scripts/`, `brand/`, `.claude/skills/` (the UI standard), `package.json`, `package-lock.json`, `vite.config.js`, `README.md`, `.gitignore`, `.gitattributes` (LF line endings). `node_modules/` and `dist/` are rebuilt with `npm ci` and `npm run build`, local backups (`.backup/`), editor folders and `.env` files are ignored (see `.gitignore`). A static host or CI job only needs:
+Commit the sources only: `src/`, `public/`, `.github/` (the deploy workflow), `plugins/`, `scripts/`, `brand/`, `.claude/skills/` (the UI standard), `package.json`, `package-lock.json`, `vite.config.js`, `README.md`, `.gitignore`, `.gitattributes` (LF line endings). `node_modules/` and `dist/` are rebuilt with `npm ci` and `npm run build`, local backups (`.backup/`), editor folders and `.env` files are ignored (see `.gitignore`). A static host or CI job only needs:
 
 ```bash
 npm ci && npm run build      # output: dist/
 ```
 
 Formulas are **pre-rendered into the HTML** with MathJax 4 (in both `npm run dev` and `npm run build`) by `plugins/math-prerender.js`, including hidden MathML for screen readers. The page therefore never flashes raw LaTeX while loading, and the browser runs no math engine. The whole site uses one type family: STIX Two Text for text (**self-hosted** through `@fontsource-variable/stix-two-text`, not Google Fonts) and its companion STIX Two Math for formulas (the MathJax font files are copied to `dist/assets/mathjax/`), so the page also works offline.
+
+### Deploying to GitHub Pages
+
+`.github/workflows/deploy.yml` builds the site and publishes `dist/` on every push to `main` (it can also be run by hand from the Actions tab). It sets `SITE_URL` to the Pages address automatically, so the share-preview image and canonical links are absolute.
+
+One-time setup: in the repository, **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site is then served at `https://<user>.github.io/<repo>/` (Vietnamese) and `…/<repo>/en/` (English). GitHub Pages on a free account needs a public repository.
 
 ### Link preview image
 
